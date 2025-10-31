@@ -1,0 +1,106 @@
+@if (isVisible) {
+<div
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fas fa-plus-circle me-2"></i>
+          Dodaj nowe zadanie
+        </h5>
+        <button type="button" class="btn-close" (click)="hide()"></button>
+      </div>
+
+      <form #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="taskName" class="form-label">Nazwa zadania *</label>
+            <input
+              type="text"
+              id="taskName"
+              name="name"
+              class="form-control"
+              placeholder="Wpisz nazwę zadania..."
+              [(ngModel)]="newTask.name"
+              required
+              #nameInput="ngModel"
+              [class.is-invalid]="nameInput.invalid && nameInput.touched"
+            />
+            @if (nameInput.invalid && nameInput.touched) {
+            <div class="invalid-feedback">Nazwa zadania jest wymagana</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="taskDate" class="form-label">Data *</label>
+            <input
+              type="date"
+              id="taskDate"
+              name="date"
+              class="form-control"
+              [(ngModel)]="newTask.date"
+              [min]="getMinDate()"
+              required
+              #dateInput="ngModel"
+              [class.is-invalid]="
+                (dateInput.invalid && dateInput.touched) ||
+                (!isDateValid() && newTask.date)
+              "
+            />
+            @if (dateInput.invalid && dateInput.touched) {
+            <div class="invalid-feedback">Data jest wymagana</div>
+            } @if (!isDateValid() && newTask.date && dateInput.valid) {
+            <div class="invalid-feedback d-block">
+              Data nie może być z przeszłości
+            </div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="taskStatus" class="form-label">Status</label>
+            <select
+              id="taskStatus"
+              name="status"
+              class="form-select"
+              [(ngModel)]="newTask.status"
+            >
+              <option value="Planned">Planned</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="taskDescription" class="form-label">Opis</label>
+            <textarea
+              id="taskDescription"
+              name="description"
+              class="form-control"
+              rows="3"
+              placeholder="Dodaj opis zadania..."
+              [(ngModel)]="newTask.description"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="hide()">
+            Anuluj
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="taskForm.invalid || !isDateValid()"
+          >
+            <i class="fas fa-save me-1"></i>
+            Dodaj zadanie
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,68 @@
+<div class="task-list">
+  @if (tasks.length === 0) {
+  <div class="alert alert-info text-center">
+    <i class="fas fa-info-circle me-2"></i>
+    Brak zadań do wyświetlenia
+  </div>
+  } @else {
+  <ul class="list-group">
+    @for (task of tasks; track task.id) {
+    <li
+      class="list-group-item task-item"
+      [ngClass]="{ completed: task.status === 'Completed' }"
+    >
+      <div class="d-flex align-items-start">
+        <input
+          type="checkbox"
+          class="form-check-input me-3 mt-1"
+          [checked]="task.status === 'Completed'"
+          (change)="toggleCompleted(task)"
+        />
+
+        <div class="flex-grow-1">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h6 class="mb-1 fw-bold text-primary">{{ task.name }}</h6>
+            <span
+              class="badge status-badge"
+              [ngClass]="getStatusClass(task.status)"
+            >
+              {{ task.status }}
+            </span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">
+              <i class="fas fa-calendar-alt me-1"></i>
+              {{ task.date | date : "dd/MM/yyyy" }}
+            </small>
+
+            <button
+              class="btn btn-link btn-sm p-0"
+              (click)="toggleDescription(task.id)"
+              [attr.aria-expanded]="isDescriptionVisible(task.id)"
+            >
+              <i
+                class="fas"
+                [ngClass]="
+                  isDescriptionVisible(task.id)
+                    ? 'fa-chevron-up'
+                    : 'fa-chevron-down'
+                "
+              ></i>
+              {{ isDescriptionVisible(task.id) ? "Ukryj opis" : "Pokaż opis" }}
+            </button>
+          </div>
+
+          @if (isDescriptionVisible(task.id)) {
+          <div class="task-description mt-2">
+            <i class="fas fa-quote-left me-2"></i>
+            {{ task.description }}
+          </div>
+          }
+        </div>
+      </div>
+    </li>
+    }
+  </ul>
+  }
+</div>

@@ -1,0 +1,31 @@
+.task-item {
+  border: none;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+  }
+
+  &.completed {
+    .text-primary {
+      color: #6c757d !important;
+    }
+  }
+}
+
+.form-check-input {
+  transform: scale(1.2);
+}
+
+.btn-link {
+  color: #6c757d;
+  text-decoration: none;
+  font-size: 0.875rem;
+
+  &:hover {
+    color: #007bff;
+  }
+}

@@ -1,0 +1,53 @@
+<div class="filter-section">
+  <h5 class="mb-3">
+    <i class="fas fa-filter me-2"></i>
+    Filtry
+  </h5>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label for="nameFilter" class="form-label">Nazwa wydarzenia</label>
+      <input
+        type="text"
+        id="nameFilter"
+        class="form-control"
+        placeholder="Wpisz nazwę..."
+        [(ngModel)]="filters.name"
+        (input)="onFilterChange()"
+      />
+    </div>
+
+    <div class="col-md-4">
+      <label for="dateFilter" class="form-label">Data</label>
+      <input
+        type="date"
+        id="dateFilter"
+        class="form-control"
+        [(ngModel)]="filters.date"
+        (change)="onFilterChange()"
+      />
+    </div>
+
+    <div class="col-md-4">
+      <label for="statusFilter" class="form-label">Status</label>
+      <select
+        id="statusFilter"
+        class="form-select"
+        [(ngModel)]="filters.status"
+        (change)="onFilterChange()"
+      >
+        <option value="">Wszystkie</option>
+        <option value="Completed">Completed</option>
+        <option value="Pending">Pending</option>
+        <option value="Planned">Planned</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button class="btn btn-outline-secondary btn-sm" (click)="clearFilters()">
+      <i class="fas fa-times me-1"></i>
+      Wyczyść filtry
+    </button>
+  </div>
+</div>
